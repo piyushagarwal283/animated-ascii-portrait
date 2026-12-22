@@ -82,7 +82,7 @@
 
     // Portrait fills the frame height and runs off the bottom edge, like a film close-up.
     const imgAspect = image.width / image.height;
-    const portraitH = Math.min(stage.h * 0.86,(stage.w * 0.78) / imgAspect);
+    const portraitH = W >= H ? stage.h * (imgAspect > 1 ? 1.0 : 1.1) : Math.min(stage.h * 0.82, (stage.w * 1.2) / imgAspect);
     rows = clamp(Math.round(portraitH / CHAR_SIZE), 60, 160);   // chunky but detailed characters
     cols = Math.round((rows * imgAspect) / CHAR_ASPECT);
     cellH = portraitH / rows; cellW = cellH * CHAR_ASPECT;
