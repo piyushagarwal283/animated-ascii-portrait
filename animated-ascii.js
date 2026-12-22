@@ -82,7 +82,7 @@
 
     // Portrait fills the frame height and runs off the bottom edge, like a film close-up.
     const imgAspect = image.width / image.height;
-    const portraitH = W >= H ? stage.h * (imgAspect > 1 ? 1.0 : 1.1) : Math.min(stage.h * 0.82, (stage.w * 1.2) / imgAspect);
+    const portraitH = W >= H ? stage.h * (imgAspect > 1 ? 1.0 : 1.1) : Math.min(stage.h * 0.95, (stage.w * 1.25) / imgAspect);
     rows = clamp(Math.round(portraitH / CHAR_SIZE), 60, 160);   // chunky but detailed characters
     cols = Math.round((rows * imgAspect) / CHAR_ASPECT);
     cellH = portraitH / rows; cellW = cellH * CHAR_ASPECT;
@@ -331,7 +331,7 @@
       const sat = 1.15;
       let r = grey + (R - grey) * sat, g = grey + (G - grey) * sat, b = grey + (B - grey) * sat;
       const m = Math.max(r, g, b, 1);
-      const value = theme === "dark" ? 85 + ink * 125 : 90 - ink * 65;
+     const value = theme === "dark" ? 165 + ink * 90 : 110 - ink * 100;
       r = clamp((r / m) * value, 0, 255) | 0; g = clamp((g / m) * value, 0, 255) | 0; b = clamp((b / m) * value, 0, 255) | 0;
       cell.color = `rgb(${r},${g},${b})`;
     }
@@ -622,7 +622,7 @@
     bctx.drawImage(canvas, 0, 0, bloom.width, bloom.height);
     ctx.save();
     ctx.globalCompositeOperation = "lighter";
-    ctx.globalAlpha = 0.18;
+    ctx.globalAlpha = 0.3;
     ctx.filter = "blur(3px)";
     ctx.drawImage(bloom, 0, 0, W, H);
     ctx.restore();
@@ -633,7 +633,7 @@
     const S = stage, cx = S.x + S.w / 2, cy = S.y + S.h / 2;
     const vig = ctx.createRadialGradient(cx, cy, S.h * 0.45, cx, cy, S.w * 0.66);
     vig.addColorStop(0, "rgba(0,0,0,0)");
-    vig.addColorStop(1, dark ? "rgba(0,0,0,0.6)" : "rgba(0,0,0,0.25)");
+    vig.addColorStop(1, dark ? "rgba(0,0,0,0.3)" : "rgba(0,0,0,0.25)");
     ctx.fillStyle = vig;
     ctx.fillRect(S.x, S.y, S.w, S.h);
 
